@@ -8,8 +8,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 public class TransporteMessageService {
 
@@ -22,21 +20,28 @@ public class TransporteMessageService {
     }
 
     public void processarEvento(PedidoEvento evento) {
+
         log.info("Transporte recebeu evento pedidoId={}", evento.pedidoId());
 
         Long pedidoId = evento.pedidoId();
         String clienteId = evento.clienteId();
 
-        EnderecoEntrega endereco = null;
+        EnderecoEntrega endereco = new EnderecoEntrega(
+                "Rua Exemplo",
+                "123",
+                "Cidade",
+                "Estado",
+                "00000-000"
+        );
 
-        Optional<Entrega> existente = entregaRepository.findById(pedidoId);
-        if (existente.isPresent()) {
-            log.info("Entrega já existe para pedidoId={}, atualizando se necessário", pedidoId);
+        if (entregaRepository.existsById(pedidoId)) {
+            log.info("Entrega já existe para pedidoId={}", pedidoId);
             return;
         }
 
         Entrega nova = new Entrega(pedidoId, clienteId, endereco);
         entregaRepository.save(nova);
+
         log.info("Entrega criada para pedidoId={}", pedidoId);
     }
 }

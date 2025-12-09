@@ -23,9 +23,9 @@ public class AlmoxarifadoMessageService {
     public void processarEvento(PedidoEvento evento) {
         log.info("Almoxarifado recebeu evento pedidoId={}", evento.pedidoId());
 
-        List<ItemPedido> itens = evento.itens();
+        List<ItemPedidoDTO> itens = evento.itens();
 
-        for (ItemPedido item : itens) {
+        for (ItemPedidoDTO item : itens) {
             String produtoId = item.produtoId();
             int quantidadeRequerida = item.quantidade();
 
