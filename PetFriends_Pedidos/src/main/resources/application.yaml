@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: pedidos
+
+  cloud:
+    stream:
+      defaultBinder: rabbit
+      bindings:
+        pedido-out:
+          destination: pedidos
+          content-type: application/json
+
+      rabbit:
+        binder:
+          addresses: localhost:5672

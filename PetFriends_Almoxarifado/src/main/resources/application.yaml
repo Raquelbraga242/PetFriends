@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: almoxarifado
+
+  cloud:
+    stream:
+      defaultBinder: rabbit
+      bindings:
+        pedidosInAlmoxarifado-in-0:
+          destination: pedidos
+          group: almoxarifado
+          content-type: application/json
+
+      rabbit:
+        binder:
+          addresses: localhost:5672
